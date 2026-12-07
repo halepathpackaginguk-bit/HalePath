@@ -30,15 +30,16 @@ const ProTab1 = ({ data }: Props) => {
               </figure>
 
               <div className="flex md:w-1/2 justify-center md:justify-start items-center md:items-start flex-col cat_info_box">
-                <h2 className="text-[#111827] mt-5 md:mt-0 font-bold text-3xl text-center md:text-left mb-4">
-                  {infoBox1.title}
-                </h2>
+                <div className="scrollContent mb-7">
+                  <h2 className="text-[#111827] mt-5 md:mt-0 font-bold text-3xl text-center md:text-left mb-4">
+                    {infoBox1.title}
+                  </h2>
 
-                <div
-                  className="mb-7 text-center md:text-left"
-                  dangerouslySetInnerHTML={{ __html: infoBox1.description }}
-                />
-
+                  <div
+                    className="text-center md:text-left"
+                    dangerouslySetInnerHTML={{ __html: infoBox1.description }}
+                  />
+                </div>
                 <Link
                   href="/get-quote-now"
                   className="py-[9px] px-[41px] text-white bg-[#1C2E42] rounded-md"
@@ -63,14 +64,16 @@ const ProTab1 = ({ data }: Props) => {
               </figure>
 
               <div className="flex md:w-1/2 justify-center md:justify-start items-center md:items-start flex-col cat_info_box">
-                <h2 className="text-[#111827] mt-5 md:mt-0 font-bold text-3xl text-center md:text-left mb-4">
-                  {infoBox2.title}
-                </h2>
+                <div className="scrollContent mb-7">
+                  <h2 className="text-[#111827] mt-5 md:mt-0 font-bold text-3xl text-center md:text-left mb-4">
+                    {infoBox2.title}
+                  </h2>
 
-                <div
-                  className="mb-7 text-center md:text-left"
-                  dangerouslySetInnerHTML={{ __html: infoBox2.description }}
-                />
+                  <div
+                    className="scrollContent mb-7 text-center md:text-left"
+                    dangerouslySetInnerHTML={{ __html: infoBox2.description }}
+                  />
+                </div>
                 <Link
                   href="/get-quote-now"
                   className="py-[9px] px-[41px] text-white bg-[#1C2E42] rounded-md"

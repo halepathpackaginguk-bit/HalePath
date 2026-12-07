@@ -676,3 +676,30 @@ ul.career_list li {
 .video-card video {
   @apply block h-auto w-full;
 }
+
+
+/* Scrollable info boxes */
+.scrollContent {
+  @apply overflow-y-auto px-[18px] h-[640px];
+}
+
+/* Scrollbar styling */
+.scrollContent::-webkit-scrollbar {
+  width: 8px;
+  height: 2px;
+}
+
+.scrollContent::-webkit-scrollbar-track {
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+.scrollContent::-webkit-scrollbar-thumb {
+  background: var(--RC_Green, var(--secondary));
+  border-radius: 10px;
+}
+
+.scrollContent::-webkit-scrollbar-thumb:hover {
+  background: var(--RC_Green, var(--secondary));
+  /* darker on hover */
+}
