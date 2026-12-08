@@ -319,7 +319,7 @@ function Footer() {
             © 2026 Hale Path Packaging. All Rights Reserved.
           </p>
           <p className="md:text-base text-sm font-normal text-title_Clr md:text-end">
-            <Link href="/privacy-policy">Privacy Policy</Link> |{" "}
+            <Link href="/privacy-policy">Privacy Policy</Link> |
             <Link href="/terms-conditions">Terms & Conditions</Link>
           </p>
         </div>
