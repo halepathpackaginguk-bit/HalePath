@@ -15,9 +15,9 @@ const Steps = () => {
                         {`0${step.id}`}
                     </span>
                     <div>
-                        <h3 className="">
+                        <p className="title">
                             {step.title}
-                        </h3>
+                        </p>
                         <p className="text-sm font-light text-white">{step.description}</p>
                     </div>
                 </div>

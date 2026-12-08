@@ -15,10 +15,10 @@ export default function ProductSlider({ title, link, desc, productsRes }: any) {
     <section className="py-12">
       <div className="hale_container flex flex-col justify-center items-center">
         {title && (
-          <h4 className="sub_title">
+          <p className="sub_title">
             <span> Our Products </span>
             <span className="sub_title_line"></span>
-          </h4>
+          </p>
         )}
         {title && <h2 className="h2">{title}</h2>}
         {desc && <p className="sm:text-lg text-sm font-normal text-txt_Clr text-center md:w-5/6 mx-auto">{desc}</p>}

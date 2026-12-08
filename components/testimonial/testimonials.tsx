@@ -119,9 +119,9 @@ const Testimonials = ({ testimonialsRes }: TestimonialsProps) => {
                     </ul>
 
                     {/* Customer */}
-                    <h3 className="text-lg font-semibold text-coff_black mb-3 group-hover:text-secondary transition">
+                    <p className="text-lg font-semibold text-coff_black mb-3 group-hover:text-secondary transition">
                       {testimonial.title}
-                    </h3>
+                    </p>
                     {/* Review */}
                     <div
                       className="text-gray-600 leading-7 mb-6"

@@ -21,27 +21,27 @@ function HowIt_work() {
                 <div className="md:w-1/2 w-full flex md:flex-row flex-col sm:gap-7 gap-3 justify-between">
                     <div className="count_box">
                         <span></span>
-                        <h3>
+                        <p className='title'>
                             35+
-                        </h3>
+                        </p>
                         <p>
                             Years of Experience
                         </p>
                     </div>
                     <div className="count_box">
                         <span></span>
-                        <h3>
+                        <p className='title'>
                             500,000+
-                        </h3>
+                        </p>
                         <p>
                             Projects Delivered
                         </p>
                     </div>
                     <div className="count_box">
                         <span></span>
-                        <h3>
+                        <p className='title'>
                             50,000+
-                        </h3>
+                        </p>
                         <p>
                             Active Brand Partners
                         </p>
