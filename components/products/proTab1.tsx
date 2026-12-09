@@ -68,9 +68,8 @@ const ProTab1 = ({ data }: Props) => {
                   <h2 className="text-[#111827] mt-5 md:mt-0 font-bold text-3xl text-center md:text-left mb-4">
                     {infoBox2.title}
                   </h2>
-
                   <div
-                    className="scrollContent mb-7 text-center md:text-left"
+                    className="text-center md:text-left"
                     dangerouslySetInnerHTML={{ __html: infoBox2.description }}
                   />
                 </div>
