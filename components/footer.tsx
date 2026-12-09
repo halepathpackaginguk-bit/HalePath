@@ -72,18 +72,8 @@ function Footer() {
               </Link>
             </li>
             <li className="">
-              <Link href="#" className="footer_link">
-                <span className="marker"></span>Bulk Order
-              </Link>
-            </li>
-            <li className="">
               <Link href="/contact-us/" className="footer_link">
                 <span className="marker"></span>Contact Us
-              </Link>
-            </li>
-            <li className="">
-              <Link href="/blog/" className="footer_link">
-                <span className="marker"></span>Blog
               </Link>
             </li>
           </ul>
@@ -115,12 +105,7 @@ function Footer() {
               </Link>
             </li>
             <li className="">
-              <Link href="/contact-us/" className="footer_link">
-                <span className="marker"></span>Experience Centers
-              </Link>
-            </li>
-            <li className="">
-              <Link href="/" className="footer_link">
+              <Link href="/customer-stories" className="footer_link">
                 <span className="marker"></span>Client Success Stories
               </Link>
             </li>
@@ -153,12 +138,12 @@ function Footer() {
               </Link>
             </li>
             <li className="">
-              <Link href="/category/cosmetic-boxes/" className="footer_link">
+              <Link href="/products" className="footer_link">
                 <span className="marker"></span>Product Boxes
               </Link>
             </li>
             <li className="">
-              <Link href="/#">
+              <Link href="/category/sustainable-solutions">
                 <span className="marker"></span>Sustainable Packaging
               </Link>
             </li>
@@ -178,11 +163,6 @@ function Footer() {
             <li className="">
               <Link href="/category/foil-printing-solutions/" className="footer_link">
                 <span className="marker"></span>Custom Printing Solutions
-              </Link>
-            </li>
-            <li className="">
-              <Link href="/category/structural-innovation/" className="footer_link">
-                <span className="marker"></span>Structural Design Support
               </Link>
             </li>
             <li className="">
