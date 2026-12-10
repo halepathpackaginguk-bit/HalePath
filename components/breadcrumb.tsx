@@ -40,7 +40,7 @@ export default function Breadcrumb({ items, className = "" }: BreadcrumbProps) {
       />
       <nav
         aria-label="Breadcrumb"
-        className={`border-b border-black/5 bg-[#f7f7f7] ${className}`.trim()}
+        className={`border-b border-black/5 bg-[#EAF6F9] ${className}`.trim()}
       >
         <ol className="hale_container flex flex-wrap items-center py-3 text-xs text-txt_Clr sm:text-[13px]">
           {crumbs.map((item, index) => {

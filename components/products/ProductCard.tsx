@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { PRICE_PER_UNIT_LABEL } from '@/lib/pricing';
+import {
+  PRICE_PER_UNIT_LABEL,
+  PRICE_PER_UNIT_ORIGINAL_AMOUNT,
+} from '@/lib/pricing';
 import { getProductPath } from '@/lib/product-url';
 
 export default function ProductCard({ product }: { product: any }) {
@@ -24,7 +27,12 @@ export default function ProductCard({ product }: { product: any }) {
         )}
         <div className="p-4 flex-grow flex flex-col">
           <h3 className="font-semibold text-lg mb-2 flex-grow">{product.name}</h3>
-          <p className="text-blue-600 font-medium">{PRICE_PER_UNIT_LABEL}</p>
+          <p className="font-medium">
+            <span className="line-through text-gray-400 mr-2">
+              {PRICE_PER_UNIT_ORIGINAL_AMOUNT}
+            </span>
+            <span className="text-blue-600">{PRICE_PER_UNIT_LABEL}</span>
+          </p>
         </div>
       </Link>
     </div>

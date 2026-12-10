@@ -1,5 +1,12 @@
-export const PRICE_PER_UNIT = 0.1;
+export const PRICE_PER_UNIT = 0.05;
+export const PRICE_PER_UNIT_ORIGINAL = 0.1;
 
-export const PRICE_PER_UNIT_LABEL = `$${PRICE_PER_UNIT.toFixed(2)} Per Unit`;
+export const PRICE_UNIT_SUFFIX = "Per Unit";
+
+export const PRICE_PER_UNIT_AMOUNT = `$${PRICE_PER_UNIT.toFixed(2)}`;
+export const PRICE_PER_UNIT_ORIGINAL_AMOUNT = `$${PRICE_PER_UNIT_ORIGINAL.toFixed(2)}`;
+
+export const PRICE_PER_UNIT_LABEL = `${PRICE_PER_UNIT_AMOUNT} ${PRICE_UNIT_SUFFIX}`;
+export const PRICE_PER_UNIT_ORIGINAL_LABEL = `${PRICE_PER_UNIT_ORIGINAL_AMOUNT} ${PRICE_UNIT_SUFFIX}`;
 
 export const PRICE_PER_UNIT_SCHEMA_VALUE = PRICE_PER_UNIT.toFixed(2);

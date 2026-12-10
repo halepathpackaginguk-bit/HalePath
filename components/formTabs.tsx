@@ -3,7 +3,10 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { FaClock, FaPencilAlt, FaTruck } from "react-icons/fa";
 import { RiArrowDownSLine } from "react-icons/ri";
-import { PRICE_PER_UNIT_LABEL } from "@/lib/pricing";
+import {
+  PRICE_PER_UNIT_LABEL,
+  PRICE_PER_UNIT_ORIGINAL_AMOUNT,
+} from "@/lib/pricing";
 
 type Props = {
   productName: string;
@@ -352,7 +355,13 @@ export default function FormTabs({
                 </div>
 
                 <p style={{ marginTop: "20px", fontSize: "16px" }}>
-                  <strong>Price:</strong> {PRICE_PER_UNIT_LABEL}
+                  <strong>Price:</strong>{" "}
+                  <span style={{ textDecoration: "line-through", opacity: 0.6 }}>
+                    {PRICE_PER_UNIT_ORIGINAL_AMOUNT}
+                  </span>{" "}
+                  <span style={{ color: "#2563eb", fontWeight: 600 }}>
+                    {PRICE_PER_UNIT_LABEL}
+                  </span>
                 </p>
               </div>
 

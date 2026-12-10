@@ -1,6 +1,9 @@
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
-import { PRICE_PER_UNIT_LABEL } from "@/lib/pricing";
+import {
+  PRICE_PER_UNIT_LABEL,
+  PRICE_PER_UNIT_ORIGINAL_AMOUNT,
+} from "@/lib/pricing";
 
 export async function POST(req: Request) {
   try {
@@ -66,7 +69,7 @@ export async function POST(req: Request) {
 
                 <hr/>
 
-                <p><strong>Price:</strong> ${PRICE_PER_UNIT_LABEL}</p>
+                <p><strong>Price:</strong> <span style="text-decoration: line-through; color: #888;">${PRICE_PER_UNIT_ORIGINAL_AMOUNT}</span> ${PRICE_PER_UNIT_LABEL}</p>
             `,
     };
 
