@@ -55,8 +55,7 @@ export default function Product_brand_slider() {
             <div className="w-full px-4" ref={containerRef}>
                 <div className="text-center mb-8">
                     <span className="text-secondary font-semibold text-base uppercase tracking-wider">Trusted Brands</span>
-                    <h2 className="md:text-4xl text-2xl font-bold text-coff_black capitalize mt-1">Trusted by 10,000+ awesome brands
-                    </h2>
+                    <p className="md:text-4xl text-2xl font-bold text-coff_black capitalize mt-1">Our Custom Packaging Trusted by 10,000+ awesome brands</p>
                 </div>
                 <Slider {...settings} className="!w-full">
                     {brands.map((brand) => (

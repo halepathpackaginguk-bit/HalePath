@@ -3,9 +3,9 @@ const BannerPageMiddel = () => {
   return (
     <section className="bg-cover mt-10 bg-no-repeat about_bg">
       <div className="hale_container sm:pt-[110px] pt-10">
-        <h2 className="text-white font-bold text-2xl md:text-5xl lg:text-[51px]">
+        <h3 className="text-white font-bold text-2xl md:text-5xl lg:text-[51px]">
          Custom Corrugated Packaging for Every Product, Every Industry
-        </h2>
+        </h3>
       </div>
       <div className="bg-secondary/20 backdrop-blur-[10px] py-10 sm:pr-8 md:p-[46px] max-w-full md:max-w-[80%] lg:max-w-[70%] rounded-tr-[140px] sm:mt-[110px] mt-8">
         <div className="hale_container corru_content">

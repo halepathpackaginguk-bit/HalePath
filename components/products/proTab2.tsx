@@ -130,9 +130,9 @@ const ProTab2 = () => {
         >
           {/* LEFT TITLE */}
           <div className="md:w-1/5 w-full px-5">
-            <h3 className="text-2xl font-bold text-title_Clr">
+            <p className="text-2xl font-bold text-title_Clr">
               {option.title}
-            </h3>
+            </p>
           </div>
 
           {/* RIGHT PRODUCTS GRID */}
@@ -156,9 +156,9 @@ const ProTab2 = () => {
                     {product.code}
                   </p>
 
-                  <h3 className="text-lg leading-none font-semibold text-title_Clr">
+                  <p className="text-lg leading-none font-semibold text-title_Clr">
                     {product.title}
-                  </h3>
+                  </p>
                 </div>
               </div>
             ))}

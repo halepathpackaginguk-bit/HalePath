@@ -107,7 +107,7 @@ const MainContent = () => {
         {/* Right side with scrollable content */}
         <div className="relative md:w-3/5 w-1/2">
           <h2 className="md:text-4xl text-2xl font-bold text-coff_black capitalize mb-3">
-            Why US E-Commerce Brands Choose Our Custom Packaging?
+           Why Do US E-Commerce Brands Choose Our Custom Packaging?
           </h2>
          <div
             className="w-full sm:!max-h-[400px] !max-h-[220px] overflow-y-scroll scroll_Left"

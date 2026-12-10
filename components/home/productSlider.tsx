@@ -20,7 +20,7 @@ export default function ProductSlider({ title, link, desc, productsRes }: any) {
             <span className="sub_title_line"></span>
           </p>
         )}
-        {title && <h2 className="h2">{title}</h2>}
+        {title && <h3 className="h2">{title}</h3>}
         {desc && <p className="sm:text-lg text-sm font-normal text-txt_Clr text-center md:w-5/6 mx-auto">{desc}</p>}
       </div>
       <div className="slider-container" ref={containerRef}>

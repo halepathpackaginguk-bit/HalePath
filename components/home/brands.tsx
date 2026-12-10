@@ -4,9 +4,9 @@ function Brands() {
     return (
         <section className='pb-12 md:px-4 px-4'>
             <div className='hale_container md:p-8 p-8'>
-                <h2 className='h2'>
+                <h3 className='h2'>
                     Custom Cards & Decks USA — Printed for Brands & Sellers
-                </h2>
+                </h3>
                 <p className='sm:text-lg text-sm font-normal text-txt_Clr text-center md:w-4/6 mx-auto'>
                     Whether you're selling playing cards on amazon, Etsy, tarot decks on Shopify, or flash card sets wholesale, we print these cards, boxes and compelete decks for you. Custom tuck boxes, rigid presentation cases, and printed card sleeves, all printed to your exact size and finish with direct factory prices.. Sync your packaging with your store in a few clicks.
                 </p>

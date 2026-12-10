@@ -74,7 +74,7 @@ export default function MainSlider() {
             <div className="hale_container relative z-10">
               <div className="md:w-1/2 w-full">
                 <h1 className="h1">
-                  Custom Packaging &amp; Boxes That Define Your Brand!
+                  Custom Packaging & Boxes That Define Your Brand!
                 </h1>
 
                 <p className="text-white sm:text-lg text-sm font-medium mb-8">

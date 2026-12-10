@@ -16,31 +16,31 @@ const featureproductsRes = [
     title: "R&D Department Helping in Branding",
     excerpt:
       "Have you ever stood in a shop and picked one product without fully knowing why? That small moment of hesitation — that’s branding in action. Hale Path Packaging works as a modern solution provider for all types of printing and packaging needs. You may already have a strong product. But does your packaging support it properly? Our R&D department studies market trends and customer behaviour carefully. We look at what buyers prefer, what attracts attention, and what encourages a purchase. When your product sits on a shelf beside competitors in retail shops or shopping malls, packaging becomes the first impression. Often, it becomes the first trigger for brand choice. Our R&D team improves artwork to make it clearer and more appealing. They guide clients on selecting the right stock, colour combinations, and branded finishes such as gold foiling, embossing, Spot UV, and fluorescent colours. These adjustments can directly impact sales performance. We push for high standards across customisation, design, service, technology, and materials. We don’t aim for “good enough.” We aim for solid results. That approach allows us to offer wide options in textures, materials, designs, and innovative outlooks.",
-    gallery: "/images/design/1.png",
+    gallery: "/images/about-page/rd.png",
   },
   {
     title: "Customize Packaging",
     excerpt:
       "Every product is different. So why should packaging look the same? We are wholesale manufacturers of customized packaging serving thousands of satisfied clients. From small home-based startups to large wholesale businesses — and even individuals planning events — we provide packaging solutions for all. Our pricing stays competitive and often lower than standard market rates. This allows clients to manage packaging costs more comfortably. We focus on long-term, mutually beneficial relationships. Our goal is to help products stand out through packaging that speaks for itself. We work with customers across the USA, Canada, and Europe. Our services include strong pre-sales guidance and dependable after-sales support. With countless styles, sizes, and colour options available, we create packaging for both professional and personal use. Our production, creative design, and customer service teams operate within a modern facility equipped with advanced technology. The result? High-quality packaging delivered at reasonable prices.",
-    gallery: "/images/design/2.png",
+    gallery: "/images/about-page/custom.png",
   },
   {
     title: "Graphic Designing Support",
     excerpt:
       "Design is not just decoration. It guides the eye. It shapes perception. Our in-house design team works closely with clients to bring their ideas to life. We make sure every detail reflects their preferences. If someone feels unsure about their packaging direction, our designers step in with practical advice. We assist with dielines, template styles, artwork setup, branded finish suggestions, and selecting colours that align with brand identity. Clients can share their ideas freely, and we refine them through unlimited revisions until everything feels right. The goal is simple: packaging that looks correct, feels consistent, and represents the brand clearly.",
-    gallery: "/images/design/3.png",
+    gallery: "/images/about-page/graphic.png",
   },
   {
     title: "Largest Production Facility",
     excerpt:
       "Large-scale production only works if quality stays consistent. Our facility can produce up to 500,000 mixed-category units per day. Our advanced offset printing machines manage orders ranging from 100,000 to 500,000 units with a lead time of 11–14 business days, even when handling multiple clients. Our skilled team carefully manages colour control, die-cutting plates, and lamination processes. Experience and technology work together to maintain steady output without compromising standards.",
-    gallery: "/images/design/4.png",
+    gallery: "/images/about-page/larg.png",
   },
   {
     title: "Logistics Solutions",
     excerpt:
       "Large orders can reduce per-unit cost. But what if storage space is limited? We offer warehouse storage within our facility for clients who want to place large annual orders but do not have enough space. Inventory can be stored safely in controlled temperature conditions. We then ship products on a regular schedule — monthly, weekly, or based on your requirement. This system allows businesses to benefit from large production runs and lower costs without worrying about storage management. In simple terms, we handle the packaging supply so you can focus on running your business.",
-    gallery: "/images/design/5.png",
+    gallery: "/images/about-page/logis.png",
   },
 ];
 
@@ -56,7 +56,7 @@ export default function AboutPage() {
         <div className="hale_container md:flex items-center gap-5 md:gap-10 flex-row">
           <figure className="md:w-1/2">
             <Image alt="Why Us Image"
-              src="/images/about-page/slider.png"
+              src="/images/about-page/packaging-usually.png"
               width={600}
               height={500}
               className="rounded-2xl w-full"
@@ -88,7 +88,7 @@ export default function AboutPage() {
         <div className="hale_container md:flex items-center gap-5 md:gap-10 flex-row-reverse">
           <figure className="md:w-1/2">
             <Image alt="Why Us Image"
-              src="/images/about-page/slider.png"
+              src="/images/about-page/story.png"
               width={600}
               height={500}
               className="rounded-2xl w-full"
@@ -124,10 +124,10 @@ export default function AboutPage() {
           {featureproductsRes.map((product, index) => (
             <div
               key={index} className='feature_box flex md:flex-row flex-col items-center even:md:flex-row-reverse'>
-              <div className="md:w-1/3 w-full">
+              <div className="md:w-1/3 w-full h-full">
                 <Image src={product?.gallery} alt="img"
-                  width={500} height={400}
-                  className='w-full object-cover object-center'
+                  width={1000} height={1000}
+                  className='w-full object-cover object-center h-full'
                   loading="lazy" />
               </div>
               <div className='md:w-2/3 w-full p-5'>

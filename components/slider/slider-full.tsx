@@ -140,9 +140,9 @@ export default function SliderFull() {
               >
                 <p className="animate-slide">Hale Path Packaging</p>
 
-                <h2 className="animate-slide delay-200">
+                <p className="animate-slide delay-200 title">
                   {slide.title}
-                </h2>
+                </p>
 
                 <p className="animate-slide delay-200 md:max-w-4/5">
                   {slide.desc}

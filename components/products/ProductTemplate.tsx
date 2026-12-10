@@ -51,9 +51,9 @@ const ProductTemplate = ({ data }: any) => {
         <Banner data={product} />
         <Product_brand_slider />
         <section className="mt-20 w-full mx-auto px-3 lg:px-0 overflow-hidden">
-          <h2 className="text-2xl text-center mb-8 sm:text-3xl md:text-5xl font-bold">
+          <p className="text-2xl text-center mb-8 sm:text-3xl md:text-5xl font-bold">
             {product?.name} Gallery
-          </h2>
+          </p>
           <ImageCarousel
             data={product?.productSpecifications?.productGallery}
           />

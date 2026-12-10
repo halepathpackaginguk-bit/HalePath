@@ -61,9 +61,9 @@ const MainPopup = ({ onClose }: { onClose?: () => void }) => {
 
             {/* HEADER */}
             <div className="pb-5 w-full flex flex-row justify-between items-center">
-                <h2 className="md:text-[28px] md:leading-normal text-2xl font-bold text-white">
+                <p className="md:text-[28px] md:leading-normal text-2xl font-bold text-white">
                     Get Custom Quote
-                </h2>
+                </p>
 
                 <button
                     onClick={() => onClose?.()}

@@ -82,9 +82,9 @@ const ProReviews = () => {
                             Loved by 500+ brands worldwide
                         </span>
 
-                        <h2 className="text-coff_black mt-2 text-4xl font-bold">
+                        <p className="text-coff_black mt-2 text-4xl font-bold">
                             Customer Stories
-                        </h2>
+                        </p>
                     </div>
 
                     <a
@@ -141,9 +141,9 @@ const ProReviews = () => {
                                         </p>
 
                                         {/* Customer */}
-                                        <h3 className="text-coff_black mb-1 text-lg font-semibold transition group-hover:text-secondary">
+                                        <p className="text-coff_black mb-1 text-lg font-semibold transition group-hover:text-secondary">
                                             {testimonial.name}
-                                        </h3>
+                                        </p>
 
                                         {/* Location */}
                                         <p className="text-sm text-gray-500">

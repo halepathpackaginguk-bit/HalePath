@@ -206,7 +206,7 @@ span,
   @apply font-semibold text-xl relative w-fit;
 }
 
-.slider-full h2 {
+.slider-full .title {
   @apply font-semibold relative my-2 xl:text-[70px] max-w-[580px] text-3xl leading-none lg:text-[70px];
 }
 

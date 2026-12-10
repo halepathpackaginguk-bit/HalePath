@@ -71,9 +71,9 @@ const Testimonials = ({ testimonialsRes }: TestimonialsProps) => {
               Loved by 500+ brands worldwide
             </span>
 
-            <h2 className="text-coff_black mt-2 text-4xl font-bold">
+            <p className="text-coff_black mt-2 text-4xl font-bold">
               Customer Stories
-            </h2>
+            </p>
           </div>
 
           <a

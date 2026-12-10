@@ -53,9 +53,9 @@ function Packaging_Style({ data, title, link, subtitle }: any) {
     <section id="box-by-material" className="py-16">
       <div className="px-0" ref={containerRef}>
         <div className="hale_container flex flex-col justify-center items-center">
-          <h2 className="h2">
+          <h3 className="h2">
             {title}
-          </h2>
+          </h3>
           <p className="sm:text-lg text-sm font-normal text-txt_Clr text-center md:w-5/6 mx-auto">
             {subtitle}
           </p>

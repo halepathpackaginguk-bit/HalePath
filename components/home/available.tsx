@@ -64,7 +64,7 @@ export default function AvailableWorldwide() {
     return (
         <section className="py-10">
             <div className="hale_container flex flex-col items-center justify-center">
-                <h2 className="h2">Available Worldwide</h2>
+                <p className="h2">Available Worldwide</p>
 
                 <div className="pt-8 w-full">
                     <div className="max-w-[1080px] mx-auto grid gap-5">

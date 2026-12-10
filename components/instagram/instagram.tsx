@@ -5,9 +5,9 @@ import React from "react";
 const Instagram = () => {
   return (
     <section className="bg-[#EAF6F9] pt-14 px-4">
-      <h2 className="text-3xl sm:text-[43px] lg:leading-[50px] mt-5 font-semibold leading-normal text-center">
+      <p className="text-3xl sm:text-[43px] lg:leading-[50px] mt-5 font-semibold leading-normal text-center">
         Instagram Posts
-      </h2>
+      </p>
 
       <div className="mt-9 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
         {insta.map((item, idx) => (

@@ -38,9 +38,9 @@ const CategoriesProducts = ({ productsRes }: any) => {
                 loading="lazy"
               />
             </Link>
-            <h4 className="text-xl font-normal text-title_Clr text-center flex w-fit mx-auto mt-8">
+            <p className="text-xl font-normal text-title_Clr text-center flex w-fit mx-auto mt-8">
               <Link href={getProductPath(item?.slug)}>{item?.name}</Link>
-            </h4>
+            </p>
           </div>
         ))}
       </div>
