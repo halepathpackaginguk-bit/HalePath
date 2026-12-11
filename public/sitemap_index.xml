@@ -2,18 +2,22 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://www.halepathpackaging.com/post-sitemap.xml</loc>
-    <lastmod>2026-12-11T09:52:35.406Z</lastmod>
+    <lastmod>2026-12-11T10:18:55.840Z</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://www.halepathpackaging.com/product-sitemap.xml</loc>
-    <lastmod>2026-12-11T09:52:35.406Z</lastmod>
+    <loc>https://www.halepathpackaging.com/product-sitemap1.xml</loc>
+    <lastmod>2026-12-11T10:18:55.840Z</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.halepathpackaging.com/product-sitemap2.xml</loc>
+    <lastmod>2026-12-11T10:18:55.840Z</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://www.halepathpackaging.com/product_cat-sitemap.xml</loc>
-    <lastmod>2026-12-11T09:52:35.406Z</lastmod>
+    <lastmod>2026-12-11T10:18:55.840Z</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://www.halepathpackaging.com/page-sitemap.xml</loc>
-    <lastmod>2026-12-11T09:52:35.406Z</lastmod>
+    <lastmod>2026-12-11T10:18:55.840Z</lastmod>
   </sitemap>
 </sitemapindex>

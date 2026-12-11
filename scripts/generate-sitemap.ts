@@ -57,15 +57,22 @@ interface PostsQueryResult {
   };
 }
 
+interface PageInfo {
+  hasNextPage: boolean;
+  endCursor: string | null;
+}
+
 interface ProductsQueryResult {
   products: {
     nodes: Product[];
+    pageInfo: PageInfo;
   };
 }
 
 interface ProductCategoriesQueryResult {
   productCategories: {
     nodes: ProductCategory[];
+    pageInfo: PageInfo;
   };
 }
 
@@ -133,8 +140,8 @@ const GET_POSTS = gql`
 `;
 
 const GET_PRODUCTS = gql`
-  query GetProducts {
-    products(first: 1000) {
+  query GetProducts($first: Int!, $after: String) {
+    products(first: $first, after: $after) {
       nodes {
         slug
 
@@ -142,16 +149,24 @@ const GET_PRODUCTS = gql`
           date
         }
       }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
     }
   }
 `;
 
 const GET_PRODUCT_CATEGORIES = gql`
-  query GetProductCategories {
-    productCategories(first: 1000) {
+  query GetProductCategories($first: Int!, $after: String) {
+    productCategories(first: $first, after: $after) {
       nodes {
         slug
         name
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
       }
     }
   }
@@ -167,6 +182,68 @@ const GET_PAGES = gql`
     }
   }
 `;
+
+// ============================================
+// Pagination Helpers
+// ============================================
+
+// WPGraphQL caps each request, so page through the connections to get everything.
+const PAGE_SIZE = 100;
+
+async function fetchAllProducts(): Promise<Product[]> {
+  const products: Product[] = [];
+  let after: string | null = null;
+  let hasNextPage = true;
+
+  while (hasNextPage) {
+    const { data }: { data?: ProductsQueryResult } = await client.query<
+      ProductsQueryResult,
+      { first: number; after: string | null }
+    >({
+      query: GET_PRODUCTS,
+      variables: { first: PAGE_SIZE, after },
+      fetchPolicy: "no-cache",
+    });
+
+    const connection: ProductsQueryResult["products"] | undefined =
+      data?.products;
+    if (!connection?.nodes?.length) break;
+
+    products.push(...connection.nodes);
+    hasNextPage = connection.pageInfo?.hasNextPage ?? false;
+    after = connection.pageInfo?.endCursor ?? null;
+  }
+
+  return products;
+}
+
+async function fetchAllProductCategories(): Promise<ProductCategory[]> {
+  const categories: ProductCategory[] = [];
+  let after: string | null = null;
+  let hasNextPage = true;
+
+  while (hasNextPage) {
+    const { data }: { data?: ProductCategoriesQueryResult } =
+      await client.query<
+        ProductCategoriesQueryResult,
+        { first: number; after: string | null }
+      >({
+        query: GET_PRODUCT_CATEGORIES,
+        variables: { first: PAGE_SIZE, after },
+        fetchPolicy: "no-cache",
+      });
+
+    const connection: ProductCategoriesQueryResult["productCategories"] | undefined =
+      data?.productCategories;
+    if (!connection?.nodes?.length) break;
+
+    categories.push(...connection.nodes);
+    hasNextPage = connection.pageInfo?.hasNextPage ?? false;
+    after = connection.pageInfo?.endCursor ?? null;
+  }
+
+  return categories;
+}
 
 // ============================================
 // Sitemap Generators
@@ -223,17 +300,13 @@ async function generateProductSitemaps(): Promise<number> {
   console.log("  📦 Fetching products...");
 
   try {
-    const { data } = await client.query<ProductsQueryResult>({
-      query: GET_PRODUCTS,
-      fetchPolicy: "no-cache",
-    });
+    const products: Product[] = await fetchAllProducts();
 
-    if (!data?.products?.nodes) {
+    if (products.length === 0) {
       console.log("  ⚠️ No products found");
       return 0;
     }
 
-    const products: Product[] = data.products.nodes;
     console.log(`  📊 Found ${products.length} total products`);
 
     const PRODUCTS_PER_SITEMAP = 1000;
@@ -292,17 +365,13 @@ async function generateProductCategorySitemap(): Promise<number> {
   console.log("  🏷️ Fetching product categories...");
 
   try {
-    const { data } = await client.query<ProductCategoriesQueryResult>({
-      query: GET_PRODUCT_CATEGORIES,
-      fetchPolicy: "no-cache",
-    });
+    const categories: ProductCategory[] = await fetchAllProductCategories();
 
-    if (!data?.productCategories?.nodes) {
+    if (categories.length === 0) {
       console.log("  ⚠️ No product categories found");
       return 0;
     }
 
-    const categories: ProductCategory[] = data.productCategories.nodes;
     const today: string = new Date().toISOString();
 
     const urlsXml = categories
