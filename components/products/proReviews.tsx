@@ -2,6 +2,7 @@
 
 import Slider, { Settings } from "react-slick";
 import { useRef } from "react";
+import { MobileSliderArrows } from "@/components/ui/mobile-slider-arrows";
 
 type Testimonial = {
     review: string;
@@ -97,7 +98,7 @@ const ProReviews = () => {
                 </div>
 
                 {/* Testimonials Slider */}
-                <div className="testi-slider">
+                <div className="testi-slider relative">
                     <Slider
                         ref={sliderRef}
                         {...settings}
@@ -155,6 +156,10 @@ const ProReviews = () => {
                             </article>
                         ))}
                     </Slider>
+                    <MobileSliderArrows
+                        onPrev={() => sliderRef.current?.slickPrev()}
+                        onNext={() => sliderRef.current?.slickNext()}
+                    />
                 </div>
 
             </div>

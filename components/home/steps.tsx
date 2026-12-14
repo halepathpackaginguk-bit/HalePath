@@ -18,7 +18,7 @@ const Steps = () => {
                         <p className="title">
                             {step.title}
                         </p>
-                        <p className="text-sm font-light text-white">{step.description}</p>
+                        <p className="text-sm font-light text-white md:block hidden">{step.description}</p>
                     </div>
                 </div>
             ))}

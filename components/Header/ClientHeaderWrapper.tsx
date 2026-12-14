@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaBars, FaChevronDown } from "react-icons/fa";
+import { FaBars, FaChevronDown, FaPhone } from "react-icons/fa";
 import { IoMdClose } from "react-icons/io";
 import { NavLinks } from "@/const/navlinks";
 import MegaMenuContent from "./mega-menu";
@@ -18,13 +18,22 @@ export default function ClientHeaderWrapper() {
 
   return (
     <header className="bg-[#f5f5f5] sticky top-0 z-50 sm:py-[15px]">
-      <div className="container mx-auto px-4 py-1 flex gap-5 items-center justify-between">
-        <div className="lg:hidden w-1/2">
+      <div className="container mx-auto px-4 py-1 flex gap-1.5 items-center justify-between">
+        <div className="lg:hidden w-1/4">
           <Link href="/" className="inline-flex">
             <Image src="/images/logo.png" alt="logo" width={60} height={60} />
           </Link>
         </div>
-        <nav className="lg:w-full w-1/2 flex lg:justify-center justify-end items-center">
+        <div className="block md:hidden w-1/2">
+          <Link
+            href="tel:+18884328748"
+            className="border-2 border-secondary bg-secondary px-2 py-2 text-[13px] uppercase font-medium text-white rounded-full hover:bg-transparent hover:text-secondary flex w-full items-center justify-center"
+          >
+            <FaPhone />
+            +1 888-432-8748
+          </Link>
+        </div>
+        <nav className="lg:w-full w-1/4 flex lg:justify-center justify-end items-center">
           <div
             className="menu_icon text-xl lg:hidden block w-fit ml-auto"
             onClick={() => setOpenNav(!openNav)}

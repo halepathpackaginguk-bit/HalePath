@@ -18,7 +18,7 @@ function HowIt_work() {
                     </a>
                 </div>
 
-                <div className="md:w-1/2 w-full flex md:flex-row flex-col sm:gap-7 gap-3 justify-between">
+                <div className="md:w-1/2 w-full hidden md:flex md:flex-row flex-col sm:gap-7 gap-3 justify-between">
                     <div className="count_box">
                         <span></span>
                         <p className='title'>

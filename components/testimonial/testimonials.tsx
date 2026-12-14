@@ -4,6 +4,7 @@
 import { useRef } from "react";
 import { FaStar } from "react-icons/fa";
 import Slider, { Settings } from "react-slick";
+import { MobileSliderArrows } from "@/components/ui/mobile-slider-arrows";
 
 interface Testimonial {
   title: string;
@@ -134,6 +135,10 @@ const Testimonials = ({ testimonialsRes }: TestimonialsProps) => {
               </article>
             ))}
           </Slider>
+          <MobileSliderArrows
+            onPrev={() => sliderRef.current?.slickPrev()}
+            onNext={() => sliderRef.current?.slickNext()}
+          />
         </div>
 
       </div>

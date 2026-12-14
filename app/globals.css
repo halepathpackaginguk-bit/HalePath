@@ -265,15 +265,15 @@ span,
 }
 
 .footer_title {
-  @apply sm:text-2xl text-xl font-semibold text-title_Clr mb-6;
+  @apply sm:text-2xl text-xl font-semibold text-title_Clr mb-6 md:text-left text-center;
 }
 
 .footer_title span {
-  @apply block border-b-2 border-title_Clr max-w-[61px] mt-3;
+  @apply block border-b-2 border-title_Clr max-w-[61px] mt-3 md:ml-0 ml-auto mr-auto;
 }
 
 footer ul li a {
-  @apply sm:text-base text-sm font-normal text-title_Clr flex items-center gap-2 w-fit cursor-pointer break-all md:leading-none;
+  @apply sm:text-base text-sm font-normal text-title_Clr flex items-center gap-2 w-fit cursor-pointer break-all md:leading-none md:ml-0 ml-auto mr-auto;
 }
 
 .cat_image {

@@ -39,6 +39,8 @@ export default function Product_brand_slider() {
                 settings: {
                     slidesToShow: 4,
                     slidesToScroll: 2,
+                    arrows: true,
+                    autoplay: false,
                 },
             },
             {
@@ -46,12 +48,14 @@ export default function Product_brand_slider() {
                 settings: {
                     slidesToShow: 2,
                     slidesToScroll: 1,
+                    arrows: true,
+                    autoplay: false,
                 },
             },
         ],
     };
     return (
-        <section className="py-16 bg-[#f5f5f5]">
+        <section className="py-16 bg-[#f5f5f5] md:block hidden">
             <div className="w-full px-4" ref={containerRef}>
                 <div className="text-center mb-8">
                     <span className="text-secondary font-semibold text-base uppercase tracking-wider">Trusted Brands</span>

@@ -1,14 +1,17 @@
 'use client';
 
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
 import Slider from "react-slick";
 import MaskingImage from "../masking-Image";
+import { MobileSliderArrows } from "@/components/ui/mobile-slider-arrows";
 
 const CenterSlider = ({ data }: any) => {
+  const sliderRef = useRef<Slider | null>(null);
 
   // console.log("CenterSlider Data:", data); // Debugging log
 
   const settings = useMemo(() => ({
+    arrows: false,
     infinite: true,
     centerPadding: "60px",
     slidesToShow: 5,
@@ -42,12 +45,16 @@ const CenterSlider = ({ data }: any) => {
   }), []);
 
   return (
-    <div className="mt-10 overflow-x-hidden w-full">
-      <Slider {...settings} className="!w-full">
+    <div className="mt-10 overflow-x-hidden w-full relative">
+      <Slider ref={sliderRef} {...settings} className="!w-full">
         {data?.map((item: any, idx: number) => (
           <MaskingImage key={idx} data={item} />
         ))}
       </Slider>
+      <MobileSliderArrows
+        onPrev={() => sliderRef.current?.slickPrev()}
+        onNext={() => sliderRef.current?.slickNext()}
+      />
     </div>
   );
 };

@@ -5,9 +5,11 @@ import Slider from "react-slick";
 import MaskingImage from "../masking-Image";
 import Link from "next/link";
 import { useInertSlickClones } from "@/lib/useInertSlickClones";
+import { MobileSliderArrows } from "@/components/ui/mobile-slider-arrows";
 
 function Packaging_Style({ data, title, link, subtitle }: any) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const sliderRef = useRef<Slider | null>(null);
 
   useInertSlickClones(containerRef);
 
@@ -38,6 +40,7 @@ function Packaging_Style({ data, title, link, subtitle }: any) {
           slidesToShow: 2,
           slidesToScroll: 2,
           initialSlide: 2,
+          autoplay: false,
         },
       },
       {
@@ -45,13 +48,14 @@ function Packaging_Style({ data, title, link, subtitle }: any) {
         settings: {
           slidesToShow: 1,
           slidesToScroll: 1,
+          autoplay: false,
         },
       },
     ],
   };
   return (
     <section id="box-by-material" className="py-16">
-      <div className="px-0" ref={containerRef}>
+      <div className="px-0 relative" ref={containerRef}>
         <div className="hale_container flex flex-col justify-center items-center">
           <h3 className="h2">
             {title}
@@ -60,11 +64,15 @@ function Packaging_Style({ data, title, link, subtitle }: any) {
             {subtitle}
           </p>
         </div>
-        <Slider {...settings}>
+        <Slider ref={sliderRef} {...settings}>
           {data?.map((item: any, i: number) => (
             <MaskingImage key={i} data={item} />
           ))}
         </Slider>
+        <MobileSliderArrows
+          onPrev={() => sliderRef.current?.slickPrev()}
+          onNext={() => sliderRef.current?.slickNext()}
+        />
       </div>
       <Link href={link} className="btn_secondry flex items-center gap-2 sm:mt-12 mt-6 w-fit mx-auto">
         See All {title}

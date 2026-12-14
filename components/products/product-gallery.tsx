@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Slider from "react-slick";
+import { MobileSliderArrows } from "@/components/ui/mobile-slider-arrows";
 
 type GalleryNode = {
   mediaItemUrl: string;
@@ -63,20 +64,26 @@ const Product_Gallery = ({ data }: Props) => {
     <div className="content single">
       <div className="container">
         {/* MAIN SLIDER */}
-        <Slider {...settings} ref={(slider) => setSlider1(slider)}>
-          {GalleryImages.map((item, idx) => (
-            <div key={idx}>
-              <img
-                src={item.mediaItemUrl}
-                alt={item.altText || "product"}
-                width={435}
-                height={365}
-                className="w-full h-full object-cover rounded-[12px] max-h-[605px]"
-                loading="lazy"
-              />
-            </div>
-          ))}
-        </Slider>
+        <div className="relative">
+          <Slider {...settings} ref={(slider) => setSlider1(slider)}>
+            {GalleryImages.map((item, idx) => (
+              <div key={idx}>
+                <img
+                  src={item.mediaItemUrl}
+                  alt={item.altText || "product"}
+                  width={435}
+                  height={365}
+                  className="w-full h-full object-cover rounded-[12px] max-h-[605px]"
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </Slider>
+          <MobileSliderArrows
+            onPrev={() => slider1?.slickPrev()}
+            onNext={() => slider1?.slickNext()}
+          />
+        </div>
 
         {/* THUMBNAILS - only show if there's more than one image */}
         {GalleryImages.length > 1 && (

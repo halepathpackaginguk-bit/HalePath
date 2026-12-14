@@ -32,7 +32,7 @@ function Footer() {
     <footer ref={footerRef} className="pt-14  bg-[#f5f5f5]">
       <div className="hale_container grid lg:grid-cols-5 md:grid-cols-2 grid-cols-1 justify-between 2xl:gap-5 md:gap-4 gap-5">
         <div>
-          <p className="footer_title">
+          <p className="footer_title md:text-left text-center">
             Company
             <span className=""></span>
           </p>
@@ -178,7 +178,7 @@ function Footer() {
             <span className=""></span>
           </p>
           <ul className="flex flex-col gap-2.5">
-            <li>5955 Alpha Rd Suite 102, Unit 5092 Dallas, TX 75240, United States</li>
+            <li className="md:text-left text-center">5955 Alpha Rd Suite 102, Unit 5092 Dallas, TX 75240, United States</li>
             <li>
               <Link href="tel:+18884328748" className="footer_link">
                 +1 888-432-8748
@@ -208,10 +208,10 @@ function Footer() {
       </div>
       <div className="hale_container flex md:flex-row flex-col md:items-center justify-between 2xl:gap-7 md:gap-4 gap-7 mt-7">
         <div>
-          <p className="text-base font-semibold text-title_Clr mb-6">
+          <p className="text-base font-semibold text-title_Clr mb-6 md:text-left text-center">
             Where We’re Trusted
           </p>
-          <div className="flex flex-wrap sm:flex-nowrap sm:gap-5 gap-2 items-center">
+          <div className="flex flex-wrap sm:flex-nowrap sm:gap-5 gap-2 items-center justify-center">
             <Image
               src="/images/google-reviws.png"
               alt="google-reviws"
@@ -243,10 +243,10 @@ function Footer() {
           </div>
         </div>
         <div>
-          <p className="text-base font-semibold text-title_Clr mb-6">
+          <p className="text-base font-semibold text-title_Clr mb-6 md:text-left text-center">
             Our Logistics Partners
           </p>
-          <div className="flex justify-end items-end">
+          <div className="flex md:justify-end justify-center md:items-end items-center">
             <Image
               src="/images/fedex.png"
               alt="fedex"
@@ -257,7 +257,7 @@ function Footer() {
         </div>
       </div>
       <div className="hale_container flex md:flex-row flex-col md:items-center justify-between 2xl:gap-7 md:gap-4 gap-7 mt-7 py-2.5">
-        <div className="flex gap-3 items-center">
+        <div className="flex gap-3 items-center md:justify-start justify-center">
           <Link href="/" className="inline-flex">
             <Image src="/images/logo.png" alt="logo" width={93} height={98} />
           </Link>
@@ -267,7 +267,7 @@ function Footer() {
                 href="https://www.facebook.com/profile.php?id=61586916928562"
                 target="_blank"
                 aria-label="Facebook"
-                className="text-base inline-flex"
+                className="!text-2xl inline-flex"
               >
                 <FaFacebookF className="text-title_Clr hover:text-primary" />
               </Link>
@@ -277,7 +277,7 @@ function Footer() {
                 href="https://www.instagram.com/halepathpackaging.uk?igsh=MW1tY3pyczV2emdzNw%3D%3D"
                 target="_blank"
                 aria-label="Instagram"
-                className="text-base inline-flex"
+                className="!text-2xl inline-flex"
               >
                 <FaInstagram className="text-title_Clr hover:text-primary" />
               </Link>
@@ -287,7 +287,7 @@ function Footer() {
                 href="https://www.tiktok.com/@halepathpackaging?_r=1&_t=ZS-957Rlv6JhMV"
                 target="_blank"
                 aria-label="TikTok"
-                className="text-base inline-flex"
+                className="!text-2xl inline-flex"
               >
                 <FaTiktok className="text-title_Clr hover:text-primary" />
               </Link>
@@ -295,10 +295,10 @@ function Footer() {
           </ul>
         </div>
         <div className="">
-          <p className="md:text-base text-sm font-normal text-title_Clr md:text-end">
+          <p className="md:text-base text-sm font-normal text-title_Clr md:text-end text-center">
             © 2026 Hale Path Packaging. All Rights Reserved.
           </p>
-          <p className="md:text-base text-sm font-normal text-title_Clr md:text-end">
+          <p className="md:text-base text-sm font-normal text-title_Clr md:text-end text-center">
             <Link href="/privacy-policy">Privacy Policy</Link> |
             <Link href="/terms-conditions">Terms & Conditions</Link>
           </p>

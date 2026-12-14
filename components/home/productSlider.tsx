@@ -5,9 +5,11 @@ import React, { useRef } from "react";
 
 import MaskingImage from "../masking-Image";
 import { useInertSlickClones } from "@/lib/useInertSlickClones";
+import { MobileSliderArrows } from "@/components/ui/mobile-slider-arrows";
 
 export default function ProductSlider({ title, link, desc, productsRes }: any) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const sliderRef = useRef<Slider | null>(null);
 
   useInertSlickClones(containerRef);
 
@@ -23,12 +25,16 @@ export default function ProductSlider({ title, link, desc, productsRes }: any) {
         {title && <h3 className="h2">{title}</h3>}
         {desc && <p className="sm:text-lg text-sm font-normal text-txt_Clr text-center md:w-5/6 mx-auto">{desc}</p>}
       </div>
-      <div className="slider-container" ref={containerRef}>
-        <Slider {...settings}>
+      <div className="slider-container relative" ref={containerRef}>
+        <Slider ref={sliderRef} {...settings}>
           {productsRes?.map((item: any, idx: number) => {
             return <MaskingImage key={idx} data={item} />;
           })}
         </Slider>
+        <MobileSliderArrows
+          onPrev={() => sliderRef.current?.slickPrev()}
+          onNext={() => sliderRef.current?.slickNext()}
+        />
       </div>
       {title && (
         <Link
