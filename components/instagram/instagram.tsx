@@ -62,4 +62,9 @@ const insta = [
     url: "https://www.instagram.com/halepathpackaging.uk/p/DfHEShIiBx8/",
     alt: "Custom double-door gatefold rigid boxes",
   },
+  {
+    postImg: "/images/insta-uk-6.jpg",
+    url: "https://www.instagram.com/halepathpackaging.uk/p/DfZUpS8jbc1/",
+    alt: "Custom gravity-feed counter display boxes",
+  },
 ];
