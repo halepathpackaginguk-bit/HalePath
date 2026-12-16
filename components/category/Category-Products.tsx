@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import CenterSlider from "@/components/slider/center-slider";
 import { getProductPath } from "@/lib/product-url";
 
 const CategoriesProducts = ({ productsRes }: any) => {
@@ -22,7 +23,10 @@ const CategoriesProducts = ({ productsRes }: any) => {
           green standard
         </p>
       </div>
-      <div className="hale_container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div className="md:hidden">
+        <CenterSlider data={productsRes} />
+      </div>
+      <div className="hale_container hidden md:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {productsRes?.slice(0, visibleCount).map((item: any, idx: number) => (
           <div key={idx} className="p-3">
             <Link href={getProductPath(item?.slug)} className="inline-flex h-fit">
@@ -45,7 +49,7 @@ const CategoriesProducts = ({ productsRes }: any) => {
         ))}
       </div>
       {visibleCount < productsRes?.length && (
-        <div className="text-center mt-6">
+        <div className="hidden md:block text-center mt-6">
           <button
             onClick={loadMore}
             className="bg-primary hover:bg-transparent px-5 py-2.5 text-[15px] uppercase font-medium text-white hover:text-primary rounded-full border-2 border-primary"
