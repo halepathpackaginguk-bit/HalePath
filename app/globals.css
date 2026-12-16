@@ -678,9 +678,9 @@ ul.career_list li {
 }
 
 
-/* Scrollable info boxes */
+/* Scrollable info boxes — scroll only on tablet and up */
 .scrollContent {
-  @apply overflow-y-auto px-[18px] h-[640px];
+  @apply px-[18px] md:overflow-y-auto md:h-[640px];
 }
 
 /* Scrollbar styling */
