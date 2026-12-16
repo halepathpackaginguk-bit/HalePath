@@ -41,7 +41,7 @@ function Why_ChooseUs() {
                     </div>
                 </div>
                 <div className='mt-10'>
-                    <Link href="#" className='bg-primary hover:bg-secondary px-8 py-4 text-sm font-semibold text-white block w-fit mx-auto'>
+                    <Link href="/get-quote-now" className='bg-primary hover:bg-secondary px-8 py-4 text-sm font-semibold text-white block w-fit mx-auto'>
                         Request for Quote
                     </Link>
                 </div>

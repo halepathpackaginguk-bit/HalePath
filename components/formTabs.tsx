@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { FaClock, FaPencilAlt, FaTruck } from "react-icons/fa";
 import { RiArrowDownSLine } from "react-icons/ri";
+import QuoteForm from "./home/get-qoute-form";
 import {
   PRICE_PER_UNIT_LABEL,
   PRICE_PER_UNIT_ORIGINAL_AMOUNT,
@@ -22,58 +23,13 @@ export default function FormTabs({
   const [quantity, setQuantity] = useState(10000);
 
   const {
-    register: registerQuote,
-    handleSubmit: handleSubmitQuote,
-    reset: resetQuote,
-    formState: { errors: errorsQuote },
-  } = useForm();
-
-  const {
     register: registerCheckout,
     handleSubmit: handleSubmitCheckout,
     reset: resetCheckout,
-    formState: { errors: errorsCheckout },
   } = useForm();
 
   const handleQuantityChange = (value: number) => {
     setQuantity(value);
-  };
-  const handleQuoteSubmit = async (data: any) => {
-    try {
-      setLoading(true);
-
-      const payload = {
-        name: data.name,
-        phone: data.phone,
-        email: data.email,
-        product: productName,
-        length: data.length,
-        width: data.width,
-        depth: data.depth,
-        colors: data.colors,
-        qty: data.qty,
-        message: data.message,
-      };
-
-      const res = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      const result = await res.json();
-
-      if (res.ok) {
-        resetQuote();
-        window.location.href = "/thank-you";
-      } else {
-        alert(result.error || "Failed ❌");
-      }
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
   };
   const handleCheckoutSubmit = async (data: any) => {
     try {
@@ -138,118 +94,12 @@ export default function FormTabs({
         {/* TAB 1 */}
         <div className={`${activeTab === "tab1" ? "block" : "hidden"}`}>
           <div className={quoteFormClass}>
-            <form
-              onSubmit={handleSubmitQuote(handleQuoteSubmit)}
+            <QuoteForm
+              key={productName}
+              productName={productName}
+              variant="light"
               className="grid w-full gap-2 items-center px-3 sm:px-5 py-6 md:py-10"
-            >
-              <div className="w-full gap-2.5">
-                <div className="grid grid-cols-2 gap-2.5">
-                  <input
-                    {...registerQuote("name")}
-                    className="hale_input"
-                    aria-label="Your Name"
-                    placeholder="Your Name"
-                    required
-                  />
-                  <input
-                    {...registerQuote("phone")}
-                    className="hale_input"
-                    aria-label="Phone Number"
-                    placeholder="Phone Number"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5 mt-2.5">
-                  <input
-                    {...registerQuote("email")}
-                    className="hale_input"
-                    aria-label="Email Address"
-                    placeholder="Email Address"
-                    required
-                  />
-                  <input
-                    value={productName}
-                    {...registerQuote("product")}
-                    className="hale_input"
-                    aria-label="Product"
-                    hidden
-                  />
-                  <input
-                    {...registerQuote("qty")}
-                    type="nummber"
-                    className="hale_input"
-                    aria-label="Quantity"
-                    placeholder="Quantity"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 mt-2.5">
-                  <input
-                    {...registerQuote("length")}
-                    type="nummber"
-                    className="hale_input"
-                    aria-label="Length"
-                    placeholder="Length"
-                  />
-                  <input
-                    {...registerQuote("width")}
-                    type="nummber"
-                    className="hale_input"
-                    aria-label="Width"
-                    placeholder="Width"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 mt-2.5">
-                  <div className="relative">
-                    <select
-                      {...registerQuote("colors")}
-                      className="hale_input h-full appearance-none"
-                      aria-label="Colors"
-                    >
-                      <option value="">Colors</option>
-                      <option value="1">1 color</option>
-                      <option value="2">2 colors</option>
-                      <option value="3">3 colors</option>
-                      <option value="4">4 colors</option>
-                      <option value="5">5 colors</option>
-                    </select>
-                    <RiArrowDownSLine className="text-xl absolute right-4 top-1/2 -translate-y-1/2" />
-                  </div>
-                  <input
-                    {...registerQuote("depth")}
-                    type="nummber"
-                    className="hale_input"
-                    aria-label="Depth"
-                    placeholder="Depth"
-                  />
-                </div>
-
-                <textarea
-                  {...registerQuote("message")}
-                  className="hale_input !rounded-[20px] h-[141px] mt-2.5 pt-2"
-                  aria-label="Write Your Message"
-                  placeholder="Write Your Message..."
-                />
-
-                <div className="flex gap-2 mt-3 items-center">
-                  <input
-                    type="checkbox"
-                    {...registerQuote("agree")}
-                    aria-label="I Agree that my data is collected and Stored"
-                    required
-                  />
-                  <label className="cursor-pointer text-sm">
-                    I Agree that my data is{" "}
-                    <strong>collected and Stored.</strong>
-                  </label>
-                </div>
-              </div>
-
-              <button type="submit" className="btn_secondry w-full">
-                {loading ? "Sending..." : "SUBMIT"}
-              </button>
-            </form>
+            />
           </div>
         </div>
 

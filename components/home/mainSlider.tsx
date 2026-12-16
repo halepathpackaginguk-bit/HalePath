@@ -85,7 +85,7 @@ export default function MainSlider() {
                   Free Shipping, Fastest Turnaround Time &amp; 7-Day Delivery!
                 </p>
 
-                <Link href="/about-us" className="btn_primary">
+                <Link href="/get-quote-now" className="btn_primary">
                   Enquire Now <FaChevronRight />
                 </Link>
               </div>

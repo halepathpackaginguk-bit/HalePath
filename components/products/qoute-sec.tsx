@@ -16,7 +16,7 @@ function Qoute_Sec() {
                     </div>
                 </div>
                 <div className='lg:w-1/3 w-full'>
-                    <Link href="#" className='bg-white hover:bg-secondary px-8 py-4 text-sm font-semibold text-primary hover:text-white block w-[193px] lg:ml-auto text-center rounded-[5px]'>
+                    <Link href="/get-quote-now" className='bg-white hover:bg-secondary px-8 py-4 text-sm font-semibold text-primary hover:text-white block w-[193px] lg:ml-auto text-center rounded-[5px]'>
                         Get a Free Quote
                     </Link>
                 </div>

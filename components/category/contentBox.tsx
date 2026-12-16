@@ -20,7 +20,7 @@ function ContentBox({ Cstm_class, img, title, list }: any) {
                     ))
                 }
                 <Link
-                    href="#"
+                    href="/get-quote-now"
                     className="py-[9px] px-[41px] text-white bg-secondary rounded-md hover:bg-white text-sm font-normal hover:text-secondary border-2 border-secondary flex items-center gap-2 mt-8 w-fit"
                 >
                     Get Custom Quote
