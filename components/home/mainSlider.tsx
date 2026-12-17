@@ -76,7 +76,6 @@ export default function MainSlider() {
                 <h1 className="h1">
                   Custom Packaging & Boxes That Define Your Brand!
                 </h1>
-
                 <p className="text-white sm:text-lg text-sm font-medium mb-8">
                   Custom packaging boxes, corrugated solutions, custom printed
                   boxes, pouches, and labels built for US eCommerce brands and
@@ -84,7 +83,6 @@ export default function MainSlider() {
                   everything. Grab a Flat 25% Discount on Your First Order +
                   Free Shipping, Fastest Turnaround Time &amp; 4-7 Day Delivery!
                 </p>
-
                 <Link href="/get-quote-now" className="btn_primary">
                   Enquire Now <FaChevronRight />
                 </Link>

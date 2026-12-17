@@ -57,7 +57,7 @@ export default function CategorySlider({ categoriesRes }: any) {
   };
   return (
     <section className="bg-[#F5F5F5] py-10">
-      <h3 className="h2">Our Latest Category</h3>
+      <h3 className="h2 text-center">Our Latest Category</h3>
       <div className="slider-container relative" ref={containerRef}>
         <Slider ref={sliderRef} {...settings}>
           {categoriesRes.map((item: any, idx: number) => {

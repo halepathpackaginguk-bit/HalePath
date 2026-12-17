@@ -48,7 +48,7 @@ export default function MobileMenu({ megaMenus }: { megaMenus: MenuItem[] }) {
 
     return (
         <div id="mobileMenu" className="lg:hidden">
-            <ul className="h-full overflow-y-scroll bg-white pt-5 min-h-screen max-h-screen">
+            <ul className="h-full overflow-y-scroll bg-white pt-5 min-h-[calc(100vh-60px)] max-h-[calc(100vh-60px)]">
 
                 {megaMenus?.map((menu, menuIndex) => (
                     <li

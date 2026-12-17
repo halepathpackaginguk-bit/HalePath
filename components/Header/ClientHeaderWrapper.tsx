@@ -17,7 +17,7 @@ export default function ClientHeaderWrapper() {
   // ... rest of your client-side logic
 
   return (
-    <header className="bg-[#f5f5f5] sticky top-0 z-50 sm:py-[15px]">
+    <header className="bg-[#f5f5f5] sm:py-[15px]">
       <div className="container mx-auto px-4 py-1 flex gap-1.5 items-center justify-between">
         <div className="lg:hidden w-1/4">
           <Link href="/" className="inline-flex">
