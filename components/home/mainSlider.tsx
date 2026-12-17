@@ -82,7 +82,7 @@ export default function MainSlider() {
                   boxes, pouches, and labels built for US eCommerce brands and
                   DTC startups. Low MOQ and free design support. One partner for
                   everything. Grab a Flat 25% Discount on Your First Order +
-                  Free Shipping, Fastest Turnaround Time &amp; 7-Day Delivery!
+                  Free Shipping, Fastest Turnaround Time &amp; 4-7 Day Delivery!
                 </p>
 
                 <Link href="/get-quote-now" className="btn_primary">
