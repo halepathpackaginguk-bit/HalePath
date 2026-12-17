@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Slider from "react-slick";
 import { useInertSlickClones } from "@/lib/useInertSlickClones";
 import { MobileSliderArrows } from "@/components/ui/mobile-slider-arrows";
+import ProductSlider from "../home/productSlider";
 
 const brands = Array.from({ length: 19 }, (_, i) => i + 1);
 
@@ -57,6 +58,7 @@ export default function Product_brand_slider() {
         ],
     };
     return (
+        <>
         <section className="py-16 bg-[#f5f5f5] md:block hidden">
             <div className="w-full px-4 relative" ref={containerRef}>
                 <div className="text-center mb-8">
@@ -84,5 +86,8 @@ export default function Product_brand_slider() {
                 />
             </div>
         </section>
+
+        
+        </>
     )
 }

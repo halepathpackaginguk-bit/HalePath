@@ -79,6 +79,9 @@ export const GET_HOME = gql`
         offsetPrintingProducts {
           ...AcfContentNodeConnectionFragment
         }
+           customGameCards {
+          ...AcfContentNodeConnectionFragment
+        }
       }
     }
   }
