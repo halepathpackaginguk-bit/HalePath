@@ -51,7 +51,7 @@ export default async function Home() {
         <ProductSlider productsRes={OffsetProducts} title="Offset Printing" link="/all-offset-printing" desc="Our offset printing delivers exceptional colour accuracy and sharp, crisp detail on every run. It is ideal for large-volume orders, from folding cartons to brochures and retail packaging. Because offset printing becomes more efficient at scale, you enjoy low per-unit wholesale costs without sacrificing quality. Count on consistent results from the first box to the last." />
         <HowIt_work />
         <Brands />
-        <ProductSlider productsRes={CustomGameCardProducts} title="" link="/" desc="." />
+        <ProductSlider productsRes={CustomGameCardProducts} title="" link="/category/gifts-celebrations" desc="." />
         <BannerPageMiddel />
         <ProductSlider productsRes={Corrugated} title="Corrugated Packaging" link="/all-corrugated-packaging" desc="Explore our heavy-duty, eco-friendly corrugated shipping and mailer boxes, built to protect your products in transit. Choose custom sizes, strengths, and printed designs that keep your brand visible from warehouse to doorstep." />
         <Get_Qoute />

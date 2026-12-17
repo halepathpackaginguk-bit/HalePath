@@ -7,10 +7,7 @@ import SearchForm from "./searchForm";
 
 function Header() {
   return (
-    <div
-      id="site-header"
-      className="sticky top-0 z-50 bg-[#f5f5f5] shadow-sm"
-    >
+    <div id="site-header">
       <div className="bg-secondary py-2.5 hidden md:block">
         <div className="hale_container flex items-center justify-between">
           <ul className="flex items-center divide-x-2 divide-white">

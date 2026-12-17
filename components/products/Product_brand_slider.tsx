@@ -59,7 +59,7 @@ export default function Product_brand_slider() {
     };
     return (
         <>
-        <section className="py-16 bg-[#f5f5f5] md:block hidden">
+        <section className="pt-16 -pb-12 bg-[#f5f5f5] md:block hidden">
             <div className="w-full px-4 relative" ref={containerRef}>
                 <div className="text-center mb-8">
                     <span className="text-secondary font-semibold text-base uppercase tracking-wider">Trusted Brands</span>
