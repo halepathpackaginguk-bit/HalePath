@@ -658,11 +658,26 @@ const nextConfig = {
     ];
   },
   async redirects() {
-    return redirectsList.map((r) => ({
-      source: r.source,
-      destination: r.destination,
-      permanent: true,
-    }));
+    return [
+      // Canonicalize the bare domain to www. Keep this first: redirects are
+      // matched in order, and the first match wins.
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "halepathpackaging\\.com",
+          },
+        ],
+        destination: "https://www.halepathpackaging.com/:path*",
+        permanent: true,
+      },
+      ...redirectsList.map((r) => ({
+        source: r.source,
+        destination: r.destination,
+        permanent: true,
+      })),
+    ];
   },
 };
 
