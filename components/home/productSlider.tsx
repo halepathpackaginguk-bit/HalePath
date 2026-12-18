@@ -57,8 +57,8 @@ const settings = {
   // centerPadding: "60px",
   slidesToShow: 5,
   autoplay: true,
-  speed: 12000,
-  cssEase: "linear",
+
+
   pauseOnHover: true,
   swipeToSlide: true,
   draggable: true,

@@ -12,16 +12,12 @@ function Packaging_Style({ data, title, link, subtitle }: any) {
   const sliderRef = useRef<Slider | null>(null);
 
   useInertSlickClones(containerRef);
-
   const settings = {
     dots: false,
     arrows: false,
     infinite: true,
     autoplay: true,
-    // centerPadding: "60px",
     slidesToShow: 5,
-    cssEase: "linear",
-    speed: 12000,
     pauseOnHover: true,
     swipeToSlide: true,
     draggable: true,
