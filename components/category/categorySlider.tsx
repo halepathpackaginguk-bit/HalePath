@@ -23,8 +23,6 @@ export default function CategorySlider({ categoriesRes }: any) {
     centerPadding: "60px",
     slidesToShow: 5,
     autoplay: false,
-    speed: 12000,
-    cssEase: "linear",
     pauseOnHover: true,
     swipeToSlide: true,
     draggable: true,
