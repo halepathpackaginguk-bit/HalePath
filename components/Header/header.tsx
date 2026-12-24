@@ -33,6 +33,14 @@ function Header() {
           <ul className="flex items-center divide-x-2 divide-white">
             <li>
               <Link
+                href="https://halepathpackaging.co.uk/"
+                className="text-sm font-normal text-white flex items-center gap-1 px-2 cursor-pointer"
+              >
+              <img src="/images/uk.png" alt="flag" width={24} height={24} />
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/products/"
                 className="text-sm font-normal text-white flex items-center gap-1 px-2 cursor-pointer"
               >
@@ -83,6 +91,7 @@ function Header() {
             >
               Get Quote Now
             </Link>
+            
           </div>
         </div>
       </div>
