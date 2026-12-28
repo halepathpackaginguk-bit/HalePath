@@ -73,7 +73,7 @@ const redirectsList = [
   },
   {
     source: "/category/specialty-",
-    destination: "/category/specialty-corrugated-packaging",
+    destination: "/category/corrugated-packaging",
   },
   {
     source: "/filp-top-rigid-boxes",
@@ -245,7 +245,7 @@ const redirectsList = [
   },
   {
     source: "/stand-up-pouches",
-    destination: "/category/stand-up-pouches",
+    destination: "/category/stand-up-pouch",
   },
   {
     source: "/premium-card",
@@ -297,7 +297,7 @@ const redirectsList = [
   },
   {
     source: "/dairy-products-food-packaging",
-    destination: "/category/dairy-products-food-packaging",
+    destination: "/category/dairy-products",
   },
   {
     source: "/magnetic-business-card",
@@ -618,6 +618,47 @@ const redirectsList = [
   {
     source: "/silver-foiling",
     destination: "/silver-foil-boxes",
+  },
+  // Additional redirects from Redirects.xlsx
+  {
+    source: "/custom-rigid-boxes",
+    destination: "/category/custom-rigid-boxes",
+  },
+  {
+    source: "/pizza-boxes",
+    destination: "/custom-pizza-boxes",
+  },
+  {
+    source: "/product/popcorn-packaging-bags",
+    destination: "/popcorn-packaging-bags",
+  },
+  {
+    source: "/custom-eco-friendly-gable-boxes",
+    destination: "/eco-friendly-gable-boxes",
+  },
+  {
+    source: "/category/mailer-boxes",
+    destination: "/custom-mailer-box",
+  },
+  {
+    source: "/biodegradable-coffee-bags-with-valve",
+    destination: "/biodegradable-coffee-bags",
+  },
+  {
+    source: "/category/specialty-corrugated-packaging",
+    destination: "/category/corrugated-packaging",
+  },
+  {
+    source: "/category/pet-food",
+    destination: "/category/pet-food-packaging",
+  },
+  {
+    source: "/category/stand-up-pouches",
+    destination: "/category/stand-up-pouch",
+  },
+  {
+    source: "/category/dairy-products-food-packaging",
+    destination: "/category/dairy-products",
   },
 ];
 

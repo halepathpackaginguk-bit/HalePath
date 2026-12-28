@@ -20,9 +20,16 @@ type NavGroup = {
   submenu?: Submenu[];
 };
 
+type ProductCategoryForBreadcrumb = {
+  name?: string;
+  slug?: string;
+  uri?: string;
+};
+
 type ProductForBreadcrumb = {
   name?: string;
   slug?: string;
+  productCategories?: { nodes?: ProductCategoryForBreadcrumb[] } | null;
 };
 
 const normalizeLink = (link?: string) => (link || "").replace(/\/+$/, "");
@@ -104,12 +111,28 @@ export function getCategoryBreadcrumbs(
   ];
 }
 
-/** Builds a simple Home > Products > product trail for product detail pages. */
+/**
+ * Builds Home > category > product for product detail pages,
+ * using the product's primary WooCommerce category when available.
+ */
 export function getProductBreadcrumbs(
   product: ProductForBreadcrumb
 ): BreadcrumbItem[] {
+  const category = product?.productCategories?.nodes?.[0];
+  const categoryCrumb: BreadcrumbItem = category?.slug
+    ? {
+        label: category.name || humanizeSlug(category.slug),
+        href: `/category/${category.slug}`,
+      }
+    : productsCrumb;
+
   return [
-    productsCrumb,
-    { label: product?.name || "Product", href: getProductPath(product?.slug) },
+    categoryCrumb,
+    {
+      label:
+        product?.name ||
+        (product?.slug ? humanizeSlug(product.slug) : "Product"),
+      href: getProductPath(product?.slug),
+    },
   ];
 }
