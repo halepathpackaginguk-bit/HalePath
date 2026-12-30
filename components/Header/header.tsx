@@ -68,12 +68,13 @@ function Header() {
           <div className="lg:block hidden w-1/2">
             <SearchForm />
           </div>
-          <div className="xl:w-[30%] sm:w-1/3 hidden lg:flex gap-5 justify-end">
+          <div className="xl:w-[30%] sm:w-1/3 hidden lg:flex gap-5 justify-end items-center">
             <Link
               href="https://halepathpackaging.co.uk/"
-              className="text-sm font-normal text-white flex items-center gap-1 cursor-pointer"
+              className="cursor-pointer relative group"
             >
               <img src="/images/uk.png" alt="flag" width={24} height={24} />
+              <span className="hidden group-hover:block absolute -top-4 w-0 group-hover:w-[80px] h-0 group-hover:h-full left-1/2 -translate-x-1/2 transition-all ease-in-out duration-300 text-xs font-medium">Visit Website</span>
             </Link>
             <a
               href="https://wa.me/18884328748"
