@@ -42,92 +42,105 @@ const humanizeSlug = (slug: string) =>
     .join(" ");
 
 const productsCrumb: BreadcrumbItem = { label: "Products", href: "/products" };
+const categoryCrumb: BreadcrumbItem = { label: "Category", href: "/products" };
 
-/**
- * Builds the trail for /category/[slug] using the menu hierarchy so that
- * category pages show names like: Home > Box Styles > Mailer Boxes.
- */
-export function getCategoryBreadcrumbs(
-  slug: string,
-  fallbackName?: string,
-  includeProducts = true
-): BreadcrumbItem[] {
+function getCategoryTrail(slug: string): BreadcrumbItem[] {
   const target = normalizeLink(`/category/${slug}`);
 
-  if (!includeProducts) {
-    return [
-      { label: "Category", href: "/products" },
-      {
-        label: fallbackName || humanizeSlug(slug),
-        href: `/category/${slug}`,
-      },
-    ];
-  }
-
-  const rootCrumb: BreadcrumbItem[] = [productsCrumb];
-
   for (const group of NavLinks as NavGroup[]) {
-    const groupHref =
-      normalizeLink(group.link) === "/category" ? "/products" : group.link;
-
     if (normalizeLink(group.link) === target) {
-      return [
-        ...rootCrumb,
-        { label: group.name, href: groupHref || "/products" },
-      ];
+      return [{ label: group.name, href: group.link || "/products" }];
     }
 
     for (const submenu of group.submenu || []) {
       if (normalizeLink(submenu.link) === target) {
         return [
-          ...rootCrumb,
-          { label: group.name, href: groupHref || "/products" },
-          { label: submenu.name || "Category", href: submenu.link || "/products" },
+          {
+            label: submenu.name || "Category",
+            href: submenu.link || "/products",
+          },
         ];
       }
 
       for (const item of submenu.items || []) {
         if (normalizeLink(item.link) === target) {
-          return [
-            ...rootCrumb,
-            { label: group.name, href: groupHref || "/products" },
+          const crumbs: BreadcrumbItem[] = [
             {
               label: submenu.name || "Category",
               href: submenu.link || "/products",
             },
-            {
-              label: item.title || item.name || "Category",
-              href: item.link,
-            },
           ];
+
+          const itemLabel = item.title || item.name || "Category";
+          const itemHref = item.link || `/category/${slug}`;
+          if (normalizeLink(itemHref) !== normalizeLink(submenu.link)) {
+            crumbs.push({ label: itemLabel, href: itemHref });
+          }
+
+          return crumbs;
         }
       }
     }
   }
 
+  return [];
+}
+
+/**
+ * Builds the trail for /category/[slug] as:
+ * Home > Products > Category > [Category] > [Sub Category]
+ */
+export function getCategoryBreadcrumbs(
+  slug: string,
+  fallbackName?: string
+): BreadcrumbItem[] {
+  const trail = getCategoryTrail(slug);
+
+  if (trail.length > 0) {
+    return [productsCrumb, categoryCrumb, ...trail];
+  }
+
   return [
-    ...rootCrumb,
-    { label: fallbackName || humanizeSlug(slug), href: `/category/${slug}` },
+    productsCrumb,
+    categoryCrumb,
+    {
+      label: fallbackName || humanizeSlug(slug),
+      href: `/category/${slug}`,
+    },
   ];
 }
 
 /**
- * Builds Home > category > product for product detail pages,
- * using the product's primary WooCommerce category when available.
+ * Builds the trail for product detail pages as:
+ * Home > Products > Category > [Category] > [Sub Category] > [Product]
  */
 export function getProductBreadcrumbs(
   product: ProductForBreadcrumb
 ): BreadcrumbItem[] {
-  const category = product?.productCategories?.nodes?.[0];
-  const categoryCrumb: BreadcrumbItem = category?.slug
-    ? {
-        label: category.name || humanizeSlug(category.slug),
-        href: `/category/${category.slug}`,
-      }
-    : productsCrumb;
+  const categories = product?.productCategories?.nodes || [];
+
+  let categoryTrail: BreadcrumbItem[] = [];
+  for (const category of categories) {
+    if (!category?.slug) continue;
+    const trail = getCategoryTrail(category.slug);
+    if (trail.length > 0) {
+      categoryTrail = trail;
+      break;
+    }
+    if (categoryTrail.length === 0) {
+      categoryTrail = [
+        {
+          label: category.name || humanizeSlug(category.slug),
+          href: `/category/${category.slug}`,
+        },
+      ];
+    }
+  }
 
   return [
+    productsCrumb,
     categoryCrumb,
+    ...categoryTrail,
     {
       label:
         product?.name ||
