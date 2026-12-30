@@ -33,9 +33,15 @@ export default function ClientHeaderWrapper() {
             +1 888-432-8748
           </Link>
         </div>
-        <nav className="lg:w-full w-1/4 flex lg:justify-center justify-end items-center">
+        <nav className="lg:w-full w-1/4 flex lg:justify-center gap-4 justify-end items-center">
+        <Link
+              href="https://halepathpackaging.co.uk/"
+              className="text-sm font-normal text-white flex items-center gap-1 cursor-pointer"
+            >
+              <img src="/images/uk.png" alt="flag" width={24} height={24} />
+            </Link>
           <div
-            className="menu_icon text-xl lg:hidden block w-fit ml-auto"
+            className="menu_icon text-xl lg:hidden block w-fit"
             onClick={() => setOpenNav(!openNav)}
           >
             {openNav ? <IoMdClose /> : <FaBars />}

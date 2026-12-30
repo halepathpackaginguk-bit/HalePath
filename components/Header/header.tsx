@@ -33,14 +33,6 @@ function Header() {
           <ul className="flex items-center divide-x-2 divide-white">
             <li>
               <Link
-                href="https://halepathpackaging.co.uk/"
-                className="text-sm font-normal text-white flex items-center gap-1 px-2 cursor-pointer"
-              >
-              <img src="/images/uk.png" alt="flag" width={24} height={24} />
-              </Link>
-            </li>
-            <li>
-              <Link
                 href="/products/"
                 className="text-sm font-normal text-white flex items-center gap-1 px-2 cursor-pointer"
               >
@@ -76,14 +68,20 @@ function Header() {
           <div className="lg:block hidden w-1/2">
             <SearchForm />
           </div>
-          <div className="xl:w-1/4 sm:w-1/3 hidden lg:flex gap-5 justify-end">
+          <div className="xl:w-[30%] sm:w-1/3 hidden lg:flex gap-5 justify-end">
+            <Link
+              href="https://halepathpackaging.co.uk/"
+              className="text-sm font-normal text-white flex items-center gap-1 cursor-pointer"
+            >
+              <img src="/images/uk.png" alt="flag" width={24} height={24} />
+            </Link>
             <a
               href="https://wa.me/18884328748"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#25D366] border-2 border-[#25D366] px-5 py-2 text-[13px] uppercase font-medium text-secondary rounded-full hover:bg-[#075E54] hover:border-[#075E54] hover:text-white flex items-center gap-2.5"
             >
-             <FaWhatsapp className="text-lg" />  WhatsApp
+              <FaWhatsapp className="text-lg" />  WhatsApp
             </a>
             <Link
               href="/get-quote-now"
@@ -91,7 +89,7 @@ function Header() {
             >
               Get Quote Now
             </Link>
-            
+
           </div>
         </div>
       </div>
